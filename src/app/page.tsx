@@ -11,7 +11,9 @@ import {
   Zap,
   Trophy,
   Clock,
+  Eye,
 } from "lucide-react";
+import Link from "next/link";
 import {
   challenge,
   getChallengeDay,
@@ -44,7 +46,15 @@ function AnimatedNumber({
     return () => controls.stop();
   }, [isInView, target, duration]);
 
-  return <span ref={ref}>{value.toLocaleString()}</span>;
+  return (
+    <span
+      ref={ref}
+      className="inline-block tabular-nums text-right"
+      style={{ minWidth: `${target.toLocaleString().length}ch` }}
+    >
+      {value.toLocaleString()}
+    </span>
+  );
 }
 
 const recentAvatars = users.slice(0, 20);
@@ -74,9 +84,9 @@ export default function Home() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
         >
-          <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-extrabold tracking-tighter leading-none">
+          <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-extrabold tracking-tighter leading-none tabular-nums">
             <span className="text-foreground">DAY </span>
-            <span className="text-electric animate-count inline-block">
+            <span className="text-electric animate-count inline-block tabular-nums">
               <AnimatedNumber target={day} duration={2} />
             </span>
             <span className="text-foreground"> OF </span>
@@ -177,6 +187,14 @@ export default function Home() {
             I&apos;M IN &mdash; START TODAY
             <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
           </button>
+          <Link
+            href="/feed"
+            className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-foreground transition-colors"
+          >
+            <Eye className="h-4 w-4" />
+            View the Community Demo
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
         </motion.div>
 
         {/* Stacked avatars */}
